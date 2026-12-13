@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080f19">
+  <meta name="description" content="Knockout is a solo hover-dodgem arena battle. Play directly in your phone browser.">
+  <title>Knockout · Solo Battle</title>
+  <link rel="icon" href="./assets/knockout.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/lilita.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app" id="app" data-phase="title">
+    <header class="topbar">
+      <span class="wordmark">KNOCKOUT</span>
+      <div class="clock" id="clock" aria-label="Time remaining" hidden>1:30</div>
+      <div class="top-actions">
+        <button id="sound" class="icon-button" type="button" aria-label="Mute sound" aria-pressed="false">SOUND ON</button>
+        <button id="pause" class="icon-button" type="button" aria-label="Pause battle" hidden>PAUSE</button>
+      </div>
+    </header>
+    <div class="scoreboard" id="scoreboard" aria-label="Battle scores" hidden></div>
+    <main class="field" id="field">
+      <canvas id="arena" aria-label="Knockout arena"></canvas>
+      <div class="countdown" id="countdown" aria-hidden="true" hidden></div>
+      <section class="dialog" id="dialog" aria-labelledby="dialog-title" hidden>
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-summary"></p>
+        <button class="primary" id="dialog-primary" type="button"></button>
+        <button class="secondary" id="dialog-secondary" type="button">Back to title</button>
+      </section>
+    </main>
+    <section class="intro" id="intro" aria-labelledby="title">
+      <span class="mode">SOLO BATTLE</span>
+      <h1 id="title">KNOCKOUT<span>!</span></h1>
+      <p>Ram three rivals off the rink. Grab a power-up and make it count.</p>
+      <button class="primary" id="start" type="button" disabled>Loading arena…</button>
+      <div class="hint" id="hint">Drag to steer · Tap Action to attack</div>
+    </section>
+    <div class="controls" id="controls" hidden>
+      <div class="steering">
+        <div id="stick" class="stick" aria-label="Drag the stick to steer">
+          <span class="stick-mark north"></span><span class="stick-mark east"></span>
+          <span class="stick-mark south"></span><span class="stick-mark west"></span>
+          <span id="knob" class="knob"></span>
+        </div>
+        <span class="control-label">STEER</span>
+      </div>
+      <div class="attack">
+        <button id="action" class="action" type="button" aria-label="Action, Pulse">
+          <span>ACTION</span><strong id="weapon">PULSE</strong>
+          <span class="charge" id="charge" aria-hidden="true"></span>
+        </button>
+        <span class="control-label" id="action-hint">TAP TO PULSE</span>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>
